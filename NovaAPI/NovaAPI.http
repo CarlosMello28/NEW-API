@@ -1,0 +1,129 @@
+### NovaAPI - Sistema de Clínicas Médicas
+### Testes da API
+
+### 1. Criar uma clínica
+POST https://localhost:7000/api/Clinics
+Content-Type: application/json
+
+{
+  "name": "Clínica São Paulo",
+  "address": "Rua das Flores, 123 - São Paulo/SP",
+  "phone": "(11) 99999-9999",
+  "email": "contato@clinicasp.com.br"
+}
+
+### 2. Listar todas as clínicas
+GET https://localhost:7000/api/Clinics
+
+### 3. Criar um usuário
+POST https://localhost:7000/api/Users
+Content-Type: application/json
+
+{
+  "email": "admin@clinicasp.com.br",
+  "passwordHash": "123456",
+  "name": "Administrador",
+  "role": "admin"
+}
+
+### 4. Listar todos os usuários
+GET https://localhost:7000/api/Users
+
+### 5. Criar um médico
+POST https://localhost:7000/api/Doctors
+Content-Type: application/json
+
+{
+  "clinicId": 1,
+  "name": "Dr. João Silva",
+  "specialty": "Cardiologia",
+  "crm": "123456",
+  "email": "joao.silva@clinicasp.com.br",
+  "phone": "(11) 88888-8888",
+  "isAvailable": true
+}
+
+### 6. Listar médicos por clínica
+GET https://localhost:7000/api/Doctors/clinic/1
+
+### 7. Criar um paciente
+POST https://localhost:7000/api/Patients
+Content-Type: application/json
+
+{
+  "clinicId": 1,
+  "name": "Maria Santos",
+  "email": "maria.santos@email.com",
+  "phone": "(11) 77777-7777",
+  "cpf": "123.456.789-00",
+  "birthDate": "1985-05-15",
+  "address": "Rua das Palmeiras, 456 - São Paulo/SP",
+  "status": "active"
+}
+
+### 8. Listar pacientes por clínica
+GET https://localhost:7000/api/Patients/clinic/1
+
+### 9. Criar um agendamento
+POST https://localhost:7000/api/Appointments
+Content-Type: application/json
+
+{
+  "clinicId": 1,
+  "patientId": 1,
+  "doctorId": 1,
+  "appointmentDate": "2024-12-20",
+  "appointmentTime": "14:30:00",
+  "duration": 30,
+  "type": "Consulta",
+  "reason": "Check-up anual",
+  "status": "pending"
+}
+
+### 10. Listar agendamentos por clínica
+GET https://localhost:7000/api/Appointments/clinic/1
+
+### 11. Criar uma transação
+POST https://localhost:7000/api/Transactions
+Content-Type: application/json
+
+{
+  "clinicId": 1,
+  "appointmentId": 1,
+  "patientId": 1,
+  "amount": 150.00,
+  "paymentMethod": "Cartão de Crédito",
+  "status": "pending"
+}
+
+### 12. Listar transações por clínica
+GET https://localhost:7000/api/Transactions/clinic/1
+
+### 13. Associar usuário à clínica
+POST https://localhost:7000/api/UserClinics
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "clinicId": 1,
+  "role": "admin"
+}
+
+### 14. Verificar disponibilidade do médico
+POST https://localhost:7000/api/Appointments/check-availability
+Content-Type: application/json
+
+{
+  "doctorId": 1,
+  "appointmentDate": "2024-12-20",
+  "appointmentTime": "15:00:00"
+}
+
+### 15. Validar credenciais do usuário
+POST https://localhost:7000/api/Users/validate
+Content-Type: application/json
+
+{
+  "email": "admin@clinicasp.com.br",
+  "password": "123456"
+}
